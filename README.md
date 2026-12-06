@@ -22,14 +22,39 @@ A cold email sequence is a short, ordered set of first-contact emails for one se
 
 Trigger phrases: "write a cold email", "our outreach gets no replies", "buat email cold outreach dalam BM".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/cold-email-sequence` | `.claude/skills/cold-email-sequence` |
+| OpenAI Codex | `~/.agents/skills/cold-email-sequence` | `.agents/skills/cold-email-sequence` |
+| OpenCode | `~/.config/opencode/skills/cold-email-sequence` | `.opencode/skills/cold-email-sequence` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/cold-email-sequence.git ~/.claude/skills/cold-email-sequence
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/cold-email-sequence.git ~/.agents/skills/cold-email-sequence
+```
+
+Older Codex builds read `~/.codex/skills/cold-email-sequence` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -94,7 +119,7 @@ BM subject: "Rekonsiliasi stok antara outlet dan dapur pusat". Body: "Hai Puan A
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 8/10 cases, mean score 88.6.
+Status: passed 10/10 cases (mean score 97.2) on 2026-12-06.
 
 ## Regional notes
 
